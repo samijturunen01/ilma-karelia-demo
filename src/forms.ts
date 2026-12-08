@@ -40,9 +40,9 @@ export const quoteForm: FormSpec = {
       maxLength: 3000,
       messages: { required: 'Kerro lyhyesti, millaisesta työstä on kyse.' },
     },
-    { name: 'nimi', label: 'Nimi', type: 'text', required: true, minLength: 2, maxLength: 80, autoComplete: 'name' },
+    { name: 'name', label: 'Nimi', type: 'text', required: true, minLength: 2, maxLength: 80, autoComplete: 'name' },
     { name: 'yritys', label: 'Yritys tai organisaatio', type: 'text', maxLength: 100, autoComplete: 'organization' },
-    { name: 'sahkoposti', label: 'Sähköposti', type: 'email', required: true, maxLength: 120, autoComplete: 'email' },
+    { name: 'email', label: 'Sähköposti', type: 'email', required: true, maxLength: 120, autoComplete: 'email' },
     { name: 'puhelin', label: 'Puhelinnumero', type: 'tel', maxLength: 30, autoComplete: 'tel' },
   ],
 }

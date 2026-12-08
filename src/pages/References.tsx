@@ -6,6 +6,8 @@ import { countOf, referenceCount, referenceGroups, type SectorId } from '../data
 
 type Filter = 'all' | SectorId
 
+const shortLabel: Record<SectorId, string> = { teollisuus: 'Teollisuus', julkiset: 'Julkiset rakennukset', liike: 'Liike- ja asuinrakennukset' }
+
 const normalize = (s: string) => s.toLocaleLowerCase('fi').normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 export default function References() {
@@ -25,7 +27,7 @@ export default function References() {
 
   const filters: { id: Filter; label: string; count: number }[] = [
     { id: 'all', label: 'Kaikki', count: referenceCount },
-    ...sectors.map((s) => ({ id: s.id, label: s.label, count: countOf(s.id) })),
+    ...sectors.map((s) => ({ id: s.id, label: shortLabel[s.id], count: countOf(s.id) })),
   ]
 
   return (

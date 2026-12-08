@@ -50,9 +50,9 @@ var SITE = {
     { key: 'paikkakunta', label: 'Kohteen paikkakunta', max: 80 },
     { key: 'aikataulu', label: 'Toivottu aikataulu', max: 120 },
     { key: 'kuvaus', label: 'Kuvaus työstä', required: true, min: 10, max: 3000, type: 'long' },
-    { key: 'nimi', label: 'Nimi', required: true, min: 2, max: 80 },
+    { key: 'name', label: 'Nimi', required: true, min: 2, max: 80 },
     { key: 'yritys', label: 'Yritys tai organisaatio', max: 100 },
-    { key: 'sahkoposti', label: 'Sähköposti', required: true, max: 120, type: 'email' },
+    { key: 'email', label: 'Sähköposti', required: true, max: 120, type: 'email' },
     { key: 'puhelin', label: 'Puhelinnumero', max: 30, type: 'phone' },
   ],
 }

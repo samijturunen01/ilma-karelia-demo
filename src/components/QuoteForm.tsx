@@ -35,11 +35,6 @@ function Field({ form, field, className = '' }: { form: FormController; field: F
   return (
     <div className={className} data-field-wrap={field.name}>
       {label}
-      {hint && (
-        <p id={`${id}-hint`} className="-mt-0.5 mb-2 text-sm text-slate">
-          {hint}
-        </p>
-      )}
       {field.type === 'textarea' ? (
         <textarea {...props} rows={6} className="field-control" />
       ) : field.type === 'select' ? (
@@ -53,6 +48,11 @@ function Field({ form, field, className = '' }: { form: FormController; field: F
         </select>
       ) : (
         <input {...props} className="field-control" />
+      )}
+      {hint && (
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-slate">
+          {hint}
+        </p>
       )}
       <FieldError form={form} name={field.name} className="mt-1.5 text-sm font-semibold text-[#b3261e]" />
     </div>
@@ -102,9 +102,9 @@ export function QuoteForm() {
           <span className="grid h-7 w-7 place-items-center bg-blue text-white">2</span> Yhteystietosi
         </legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field form={form} field={f('nimi')} />
+          <Field form={form} field={f('name')} />
           <Field form={form} field={f('yritys')} />
-          <Field form={form} field={f('sahkoposti')} />
+          <Field form={form} field={f('email')} />
           <Field form={form} field={f('puhelin')} />
         </div>
       </fieldset>

@@ -89,7 +89,7 @@ export function ServiceSelector() {
                 aria-hidden="true"
                 className={`absolute inset-y-0 left-0 w-[6px] transition-colors ${isSelected ? 'bg-blue' : isPreview ? 'bg-blue/60' : 'bg-transparent'}`}
               />
-              <span className={`font-mono text-sm ${isSelected ? 'text-air' : 'text-steel'}`} aria-hidden="true">
+              <span className={`font-mono text-sm ${isSelected ? 'text-air' : 'text-slate'}`} aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span className="heading text-lg sm:text-xl">{s.title}</span>

@@ -10,9 +10,9 @@ export default function Contact() {
   return (
     <>
       {/* Page heading */}
-      <header className="pt-10 pb-8 sm:pt-14">
+      <div id="sivun-otsikko" className="pt-10 pb-8 sm:pt-14">
         <div className="wrap">
-          <div className="relative pl-6 sm:pl-9">
+          <div className="has-shaft relative pl-6 sm:pl-9">
             <span aria-hidden="true" className="absolute top-1 bottom-0 left-0 w-[6px] bg-blue sm:w-2" />
             <ArrowMark className="absolute -top-5 -left-[9px] w-6 text-blue sm:-left-2 sm:w-[30px]" />
             <Eyebrow>Yhteystiedot</Eyebrow>
@@ -22,7 +22,7 @@ export default function Contact() {
             </p>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Quote form: first content after the heading */}
       <section id="lomake" aria-labelledby="form-title" className="scroll-mt-[calc(var(--header-offset)+1rem)] pb-16 md:pb-20">
@@ -111,7 +111,7 @@ export default function Contact() {
             title="Kartta: Ilma-Karelia Oy, Rahtikatu 13, Joensuu"
             src={company.mapEmbedUrl}
             buttonLabel="Näytä kartta"
-            className="relative grid aspect-[4/3] min-h-72 place-items-center overflow-hidden bg-navy-2 sm:aspect-[16/9]"
+            className="relative grid h-80 w-full place-items-center overflow-hidden bg-navy-2 sm:h-auto sm:aspect-[16/9]"
             frameClassName="absolute inset-0 h-full w-full border-0"
             buttonClassName="btn btn-light relative z-10"
           >

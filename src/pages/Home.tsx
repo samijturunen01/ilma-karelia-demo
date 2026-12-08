@@ -48,25 +48,27 @@ function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.55] [background-image:linear-gradient(var(--color-mist)_1px,transparent_1px),linear-gradient(90deg,var(--color-mist)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
       />
-      <div className="wrap relative pt-7 pb-8 sm:pt-10 lg:pt-12 lg:pb-12">
-        <div className="relative pl-7 sm:pl-11">
+      <div className="wrap relative pt-7 pb-8 max-sm:!px-6 sm:pt-10 lg:pt-12 lg:pb-12">
+        <div className="has-shaft relative pl-7 sm:pl-11">
           {/* The logo's arrow-"I": shaft + head, rising from the duct line below */}
           <span aria-hidden="true" className="hero-shaft absolute top-[30px] bottom-0 left-0 w-[9px] bg-blue sm:w-[11px]" />
-          <ArrowMark className="hero-head absolute top-0 -left-[12px] w-[33px] text-blue sm:-left-[13px] sm:w-[37px]" />
+          <ArrowMark className="hero-head absolute top-0 -left-[10.5px] w-[30px] text-blue sm:-left-[13px] sm:w-[37px]" />
 
-          <div className="grid gap-7 pt-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end lg:gap-12">
+          <div className="grid gap-6 pt-1 sm:gap-7 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:items-end lg:gap-10">
             <div className="pb-2">
-              <Eyebrow>LVI-urakoitsija · Joensuu · vuodesta 1989</Eyebrow>
-              <h1 id="hero-title" className="display mt-4 text-[clamp(2.2rem,min(5.1vw,9.6svh),4.75rem)] text-navy">
+              <Eyebrow>
+                LVI-urakoitsija · Joensuu<span className="max-sm:hidden"> · vuodesta 1989</span>
+              </Eyebrow>
+              <h1 id="hero-title" className="display mt-4 text-[clamp(2rem,min(4.9vw,9.4svh),4.45rem)] text-navy">
                 Ilmanvaihto ja LVI&#8209;urakat Pohjois-Karjalassa
               </h1>
-              <p className="lead mt-5 max-w-[36rem] max-sm:text-[1.02rem]">
+              <p className="lead mt-4 max-w-[36rem] max-sm:text-[1rem] sm:mt-5">
                 Suunnittelut, asennukset, huollot ja korjaukset julkisiin, liike- ja teollisuusrakennuksiin – uudiskohteista saneerauksiin.
                 <span className="max-sm:hidden"> Joensuulainen perheyritys, joka tekee työt sovitussa ajassa ja laadusta tinkimättä.</span>
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
-                <QuoteLink location="hero" className="max-[380px]:!px-4" />
-                <ButtonLink to="/referenssit" location="hero" label="referenssit" className="max-[380px]:!px-4">
+              <div className="hero-ctas mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-x-4">
+                <QuoteLink location="hero" className="max-sm:!px-3 max-sm:text-[0.95rem]" />
+                <ButtonLink to="/referenssit" location="hero" label="referenssit" className="max-sm:!px-3 max-sm:text-[0.95rem]">
                   Referenssit
                 </ButtonLink>
               </div>
@@ -86,13 +88,13 @@ function Hero() {
             </div>
 
             <figure className="relative">
-              <div className="hero-photo relative aspect-[16/8.4] overflow-hidden bg-navy-2 sm:aspect-[16/9] lg:aspect-[4/3.25] lg:max-h-[min(31rem,60svh)] lg:w-full">
+              <div className="hero-photo relative aspect-[16/7.6] overflow-hidden bg-navy-2 sm:aspect-[16/9] lg:aspect-[4/4.1] lg:max-h-[min(31rem,62svh)] lg:w-full">
                 <ResponsiveImage
                   name="konehuone"
                   alt="Ilmanvaihdon konehuone: rivi pystysuoria kierresaumakanavia ja taustalla ilmanvaihtokone"
                   priority
                   fill
-                  sizes="(min-width: 1312px) 560px, (min-width: 1024px) 42vw, calc(100vw - 4.5rem)"
+                  sizes="(min-width: 1312px) 470px, (min-width: 1024px) 36vw, calc(100vw - 4.5rem)"
                   imgClassName="h-full w-full object-cover object-[50%_45%]"
                 />
               </div>
@@ -148,7 +150,7 @@ function ReferenceSchedule() {
         <ol className="schedule border-b border-line" data-reveal="stagger">
           {highlights.map((r, i) => (
             <li key={r.name} style={{ '--i': i } as CSSProperties} className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 py-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:py-5">
-              <span className="font-mono text-sm text-steel tabular-nums" aria-hidden="true">
+              <span className="font-mono text-sm text-slate tabular-nums" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span className="heading text-lg sm:text-xl">{r.name}</span>
@@ -180,7 +182,7 @@ function SectorChooser() {
                 onClick={ctaClick('home_sectors', s.id)}
                 className="group grid min-h-28 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 py-6 sm:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,0.9fr)_auto] md:py-8"
               >
-                <span className="font-mono text-sm text-steel max-sm:hidden" aria-hidden="true">
+                <span className="font-mono text-sm text-slate max-sm:hidden" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span>

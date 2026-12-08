@@ -9,8 +9,8 @@ const timeline = [
   { year: '1989', title: 'Perustaminen Joensuussa', text: 'Pentti ja Matti Pitkänen perustavat Ilma-Karelia Oy:n.' },
   {
     year: 'Vuosikymmenet',
-    title: 'Vuosikymmenet LVI-urakoissa',
-    text: 'Uudis- ja saneerauskohteita julkisiin, liike- ja teollisuusrakennuksiin – voimalaitoksista päiväkoteihin.',
+    title: 'Uudis- ja saneerauskohteet',
+    text: 'LVI-urakoita julkisiin, liike- ja teollisuusrakennuksiin – voimalaitoksista päiväkoteihin.',
   },
   { year: '2021–2022', title: 'John Deeren laajennukset', text: 'Yksi referenssilistan uusimmista, vuosiluvulla merkityistä kohteista.' },
   { year: 'Nyt', title: 'Toinen sukupolvi', text: 'Toiminta jatkuu Pentin pojan, Petri Pitkäsen, johdolla.' },
@@ -54,13 +54,13 @@ export default function Company() {
               ))}
             </ol>
           </div>
-          <figure className="relative self-start">
+          <figure className="relative self-start lg:ml-auto lg:w-full lg:max-w-[25rem]">
             <div className="relative aspect-[4/5] overflow-hidden bg-navy-2 sm:aspect-[4/3] lg:aspect-[4/5]" data-reveal="wipe">
               <ResponsiveImage
                 name="kierresauma"
                 alt="Kierresaumattu ilmanvaihtokanava sisältä kuvattuna"
                 fill
-                sizes="(min-width: 1024px) 40vw, calc(100vw - 2.5rem)"
+                sizes="(min-width: 1024px) 400px, calc(100vw - 2.5rem)"
                 imgClassName="h-full w-full object-cover"
               />
             </div>

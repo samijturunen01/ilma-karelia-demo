@@ -86,10 +86,10 @@ export function PageHeader({
   aside?: ReactNode
 }) {
   return (
-    <header className="relative overflow-hidden pt-10 pb-12 sm:pt-14 md:pb-16">
+    <div className="relative overflow-hidden pt-10 pb-12 sm:pt-14 md:pb-16" data-page-heading="">
       <div className="wrap relative">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="relative pl-6 sm:pl-9">
+          <div className="has-shaft relative pl-6 sm:pl-9">
             <span aria-hidden="true" className="absolute top-1 bottom-[-1.75rem] left-0 w-[6px] bg-blue sm:w-2" />
             <ArrowMark className="absolute -top-5 -left-[9px] w-6 text-blue sm:-left-2 sm:w-[30px]" />
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -101,7 +101,7 @@ export function PageHeader({
         </div>
         <div aria-hidden="true" className="duct mt-7 ml-0" data-reveal="draw" />
       </div>
-    </header>
+    </div>
   )
 }
 
@@ -189,7 +189,7 @@ export function ClosingCta({
         <ResponsiveImage name="kierresauma" alt="" sizes="42vw" fill imgClassName="h-full w-full object-cover" />
       </div>
       <div className="wrap relative grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
-        <div className="relative pl-6 sm:pl-9">
+        <div className="has-shaft relative pl-6 sm:pl-9">
           <span aria-hidden="true" className="absolute top-2 bottom-0 left-0 w-[6px] bg-blue sm:w-2" />
           <ArrowMark className="absolute -top-4 -left-[9px] w-6 text-blue sm:-left-2 sm:w-[30px]" />
           <p className="eyebrow">Yhdessä kohti puhtaampaa ilmaa</p>
@@ -215,7 +215,7 @@ export function ClosingCta({
             </PhoneLink>
           </div>
         </div>
-        <ul className="grid gap-px bg-[#1d3b5e] sm:grid-cols-2">
+        <ul className="grid gap-px bg-[#1d3b5e] sm:grid-cols-2 lg:grid-cols-1">
           {people.map((p) => (
             <li key={p.id}>
               <PersonCard person={p} location={`${location}_cta`} dark />

@@ -14,7 +14,7 @@ export const routes = defineRoutes(
       path: '/',
       title: 'LVI- ja ilmanvaihtourakointi Joensuussa ja Pohjois-Karjalassa',
       description:
-        'Ilma-Karelia Oy toteuttaa LVI-työt julkisiin, liike- ja teollisuusrakennuksiin Joensuussa ja Pohjois-Karjalassa vuodesta 1989: uudiskohteet, saneeraukset ja ilmanvaihdon parannukset. Pyydä tarjous.',
+        'LVI- ja ilmanvaihtotyöt julkisiin, liike- ja teollisuusrakennuksiin Joensuussa ja Pohjois-Karjalassa vuodesta 1989. Uudiskohteet ja saneeraukset.',
       nav: { label: 'Etusivu', order: 0 },
     },
     {
@@ -31,7 +31,7 @@ export const routes = defineRoutes(
       path: '/palvelut/teollisuus',
       title: 'Teollisuuden ja tuotantotilojen LVI-työt',
       description:
-        'LVI- ja ilmanvaihtotyöt voimalaitoksiin, puhdastiloihin, elintarviketuotantoon ja teollisuuden laajennuksiin. Referensseinä mm. John Deere, PKS:n voimalaitokset ja Thermo Fisher.',
+        'LVI- ja ilmanvaihtotyöt voimalaitoksiin, puhdastiloihin, elintarviketuotantoon ja teollisuuden laajennuksiin. Referenssejä: John Deere ja PKS:n voimalaitokset.',
       breadcrumbLabel: 'Teollisuus',
       jsonLd: ({ url, siteUrl }) => [serviceJsonLd({ name: 'Teollisuuden LVI-työt', description: 'LVI- ja ilmanvaihtotyöt teollisuus- ja tuotantotiloihin, puhdastiloihin ja voimalaitoksiin.', url, siteUrl, areaServed: area })],
     },
@@ -58,7 +58,7 @@ export const routes = defineRoutes(
       path: '/referenssit',
       title: 'Referenssit – yli 60 toteutettua LVI-kohdetta',
       description:
-        'Ilma-Karelian referenssit: voimalaitokset, puhdastilat, koulut, päiväkodit, kauppakeskukset ja asunto-osakeyhtiöt Joensuussa ja Itä-Suomessa. Suodata kohteet rakennustyypin mukaan.',
+        'Ilma-Karelian LVI-referenssit: voimalaitokset, puhdastilat, koulut, päiväkodit, kauppakeskukset ja asunto-osakeyhtiöt. Suodata kohteet rakennustyypin mukaan.',
       nav: { label: 'Referenssit', order: 20 },
     },
     {

@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <section className="pt-12 pb-24 sm:pt-20">
       <div className="wrap">
-        <div className="relative pl-6 sm:pl-9">
+        <div className="has-shaft relative pl-6 sm:pl-9">
           <span aria-hidden="true" className="absolute top-1 bottom-0 left-0 w-[6px] bg-blue sm:w-2" />
           <ArrowMark className="absolute -top-5 -left-[9px] w-6 text-blue sm:-left-2 sm:w-[30px]" />
           <Eyebrow>Virhe 404</Eyebrow>
