@@ -114,31 +114,31 @@ export const site = {
   locales: ['fi'],
   deployment: {
     repository: 'ilma-karelia-demo',
-    githubOwner: '',
+    githubOwner: 'samijturunen01',
     productionUrl: '',
   },
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
+    legalName: 'Ilma-Karelia Oy',
+    businessId: '0772234-8',
+    phone: '010 322 8060',
+    email: 'petri.pitkanen@ilma-karelia.fi',
+    address: { street: 'Rahtikatu 13', postalCode: '80100', city: 'Joensuu', country: 'FI' },
+    areaServed: ['Joensuu', 'Pohjois-Karjala'],
     sameAs: [],
-    schemaType: 'LocalBusiness',
+    schemaType: 'HVACBusiness',
   },
   seo: {
     titleTemplate: '%s | Ilma-Karelia Oy',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'og.jpg',
+    ogImageAlt: 'Ilma-Karelia Oy – LVI- ja ilmanvaihtourakointia Pohjois-Karjalassa vuodesta 1989',
   },
   forms: {
-    captchaAction: 'contact',
+    captchaAction: 'tarjouspyynto',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-08',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -146,6 +146,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['archivo-latin-wdth-italic', 'archivo-latin-wdth-normal'],
   },
 } satisfies SiteConfig as SiteConfig

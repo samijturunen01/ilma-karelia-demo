@@ -1,1 +1,70 @@
-{}
+{
+  "konehuone": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      640,
+      800,
+      1040,
+      1280,
+      1600
+    ],
+    "fallback": 800
+  },
+  "teraskanava": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "fallback": 800
+  },
+  "iv-moduulit": {
+    "width": 261,
+    "height": 567,
+    "widths": [
+      261
+    ],
+    "fallback": 261
+  },
+  "iv-konehuone": {
+    "width": 567,
+    "height": 425,
+    "widths": [
+      400,
+      567
+    ],
+    "fallback": 567
+  },
+  "iv-asennus": {
+    "width": 425,
+    "height": 567,
+    "widths": [
+      300,
+      425
+    ],
+    "fallback": 425
+  },
+  "kierresauma": {
+    "width": 531,
+    "height": 709,
+    "widths": [
+      360,
+      531
+    ],
+    "fallback": 531
+  },
+  "petri": {
+    "width": 560,
+    "height": 615,
+    "widths": [
+      320,
+      560
+    ],
+    "fallback": 560
+  }
+}

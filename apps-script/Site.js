@@ -1,38 +1,58 @@
 /**
- * Site-specific settings for the contact form backend (Code.js).
+ * Site-specific settings for the contact form backend (Code.js) – Ilma-Karelia Oy quote request.
  * Nothing secret here: TURNSTILE_SECRET and TO_EMAIL live only in the Apps Script project's
- * Script properties.
- *
- * STARTER DEFAULT: mirrors the Hermes simple contact form (src/core/forms/presets.ts →
- * contactForm). The unit test apps-script/site-sync.test.ts fails if these fields drift from
- * the frontend form registered under `formId` in src/forms.ts.
+ * Script properties. apps-script/site-sync.test.ts fails if these fields drift from
+ * forms.tarjouspyynto in src/forms.ts.
  */
 var SITE = {
   /** Frontend form this backend serves (src/forms.ts). */
-  formId: 'contact',
-  name: 'Asiakkaan verkkosivut',
-  senderName: 'Verkkosivujen yhteydenottolomake',
-  subjectPrefix: 'Uusi yhteydenotto verkkosivuilta',
+  formId: 'tarjouspyynto',
+  name: 'Ilma-Karelia Oy',
+  senderName: 'Ilma-Karelia – tarjouspyyntölomake',
+  subjectPrefix: 'Uusi tarjouspyyntö verkkosivuilta',
   /** Turnstile action. Must match site.config.ts → forms.captchaAction. */
-  captchaAction: 'contact',
+  captchaAction: 'tarjouspyynto',
   /**
-   * Hostnames a Turnstile token may come from (subdomains included). Keep the list identical to
-   * the Turnstile widget's domains (`npm run turnstile -- show`): the customer's production
-   * domain and, while testing, the GitHub Pages host. An empty list would accept any hostname:
-   * never deploy that.
+   * Hostnames a Turnstile token may come from (subdomains included). Keep identical to the
+   * Turnstile widget's domains. Add the production domain before going live.
    */
   allowedHostnames: ['localhost'],
-  /** Accent colour of the long-text blocks in the notification email. */
-  accentColor: '#888888',
-  /**
-   * Form fields in email order – the same keys and limits as the frontend form.
-   * type: 'email' | 'phone' | 'long' (multi-line) | omitted (one line)
-   * options: { value: 'Label', ... } limits the value to a fixed list.
-   */
+  /** Accent colour of the long-text blocks in the notification email (logo blue). */
+  accentColor: '#0361B5',
   fields: [
-    { key: 'name', label: 'Nimi', required: true, min: 2, max: 80 },
-    { key: 'email', label: 'Sähköposti', required: true, max: 120, type: 'email' },
-    { key: 'phone', label: 'Puhelinnumero', max: 30, type: 'phone' },
-    { key: 'message', label: 'Viesti', required: true, min: 10, max: 2000, type: 'long' },
+    {
+      key: 'kohde',
+      label: 'Rakennustyyppi',
+      required: true,
+      max: 200,
+      options: {
+        teollisuus: 'Teollisuus- tai tuotantotila',
+        julkinen: 'Julkinen rakennus',
+        liike: 'Liike- tai toimitila',
+        asunto: 'Asunto-osakeyhtiö',
+        muu: 'Muu kohde',
+      },
+    },
+    {
+      key: 'tyo',
+      label: 'Työn laatu',
+      required: true,
+      max: 200,
+      options: {
+        uudiskohde: 'Uudiskohteen LVI-urakka',
+        saneeraus: 'Saneeraus tai peruskorjaus',
+        'ilmanvaihdon-parannus': 'Ilmanvaihdon parannus',
+        'muutostyo-laajennus': 'Muutostyö tai laajennus',
+        'huolto-korjaus': 'Huolto tai korjaus',
+        muu: 'Jokin muu / en ole varma',
+      },
+    },
+    { key: 'paikkakunta', label: 'Kohteen paikkakunta', max: 80 },
+    { key: 'aikataulu', label: 'Toivottu aikataulu', max: 120 },
+    { key: 'kuvaus', label: 'Kuvaus työstä', required: true, min: 10, max: 3000, type: 'long' },
+    { key: 'nimi', label: 'Nimi', required: true, min: 2, max: 80 },
+    { key: 'yritys', label: 'Yritys tai organisaatio', max: 100 },
+    { key: 'sahkoposti', label: 'Sähköposti', required: true, max: 120, type: 'email' },
+    { key: 'puhelin', label: 'Puhelinnumero', max: 30, type: 'phone' },
   ],
 }
