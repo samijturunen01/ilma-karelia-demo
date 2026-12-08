@@ -59,7 +59,7 @@ function Hero() {
               <Eyebrow>
                 LVI-urakoitsija · Joensuu<span className="max-sm:hidden"> · vuodesta 1989</span>
               </Eyebrow>
-              <h1 id="hero-title" className="display mt-4 text-[clamp(2rem,min(4.9vw,9.4svh),4.45rem)] text-navy">
+              <h1 id="hero-title" className="display mt-4 text-[clamp(2rem,min(4.7vw,9.4svh),4rem)] text-navy">
                 Ilmanvaihto ja LVI&#8209;urakat Pohjois-Karjalassa
               </h1>
               <p className="lead mt-4 max-w-[36rem] max-sm:text-[1rem] sm:mt-5">
