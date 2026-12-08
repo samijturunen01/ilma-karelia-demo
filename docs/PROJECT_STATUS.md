@@ -17,7 +17,7 @@ continue from this file alone._
 
 ## Current phase
 
-Deployment and final handover (phases 1–12 done). See "Deployment status" below.
+Done – demo deployed and verified (phase 14 handover).
 
 ## Conversion strategy (summary – full: `docs/CONVERSION_STRATEGY.md`)
 
@@ -87,7 +87,9 @@ All images are the company's own from its website (authorised, `docs/ASSET_PROVE
 
 ## Deployment status
 
-See the bottom of this file (updated after deployment).
+- 2026-12-08: repository https://github.com/samijturunen01/ilma-karelia-demo created (public), Pages source = GitHub Actions, repository variable `DEPLOY_ENABLED=true` (this repository only).
+- Deploy workflow passed (verify:deploy + full test suite in CI) → **live at https://samijturunen01.github.io/ilma-karelia-demo/**.
+- Live checks: home 200, nested route 200, unknown URL 404, `noindex, nofollow` present, "Konseptidemo" in footer. `LIVE_URL=https://samijturunen01.github.io npx playwright test`: desktop 71 passed / 3 skipped, mobile 65 passed / 3 skipped.
 
 ## Next recommended action
 

@@ -74,11 +74,13 @@ test.describe('contact page', () => {
   })
 
   test('validation keeps input and the demo never sends anything', async ({ page }) => {
-    const external: string[] = []
-    page.on('request', (r) => {
-      if (!r.url().startsWith('http://127.0.0.1')) external.push(r.url())
-    })
     await open(page, '/yhteystiedot')
+    // Record every request made after the page has loaded: the demo form must not send anything.
+    const origin = new URL(page.url()).origin
+    const sent: string[] = []
+    page.on('request', (r) => {
+      if (r.method() !== 'GET' || new URL(r.url()).origin !== origin) sent.push(`${r.method()} ${r.url()}`)
+    })
     const form = page.locator('form[data-form="tarjouspyynto"]')
     await form.locator('[name="name"]').fill('Testi Henkilö')
     await form.getByRole('button', { name: 'Lähetä tarjouspyyntö' }).click()
@@ -92,7 +94,7 @@ test.describe('contact page', () => {
     await page.waitForTimeout(1200)
     await form.getByRole('button', { name: 'Lähetä tarjouspyyntö' }).click()
     await expect(form.locator('[data-form-status]')).toContainText('Demoversio – viestiä ei lähetetty.')
-    expect(external.filter((u) => !/fonts|google/.test(u))).toEqual([])
+    expect(sent).toEqual([])
   })
 })
 
